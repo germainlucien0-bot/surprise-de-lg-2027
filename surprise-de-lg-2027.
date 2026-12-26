@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise de LG - Bonne année 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0; min-height:100vh; font-family:Georgia,serif;
+ color:white;text-align:center;
+ background:radial-gradient(circle at top,#54236e,#130d32 65%,#08051a);
+ overflow-x:hidden;
+}
+main{max-width:650px;margin:auto;padding:35px 20px}
+h1{color:#ffdf85;font-size:2.5rem;text-shadow:0 0 18px #ffb52e}
+h2{color:#ffe6a1}
+.card{
+ margin:25px auto;padding:28px 22px;
+ border:1px solid #e8c46d;border-radius:22px;
+ background:#ffffff12;box-shadow:0 0 30px #d99c4930;
+}
+input{
+ width:100%;padding:16px;border-radius:12px;
+ border:2px solid #e9c66f;font-size:18px;
+ text-align:center;margin:15px 0;
+}
+button{
+ padding:14px 25px;border:0;border-radius:30px;
+ background:linear-gradient(90deg,#ffca61,#fff0ad);
+ color:#39204c;font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+#result,#final{display:none}
+.name{font-size:2rem;color:#ffdf85}
+p{font-size:18px;line-height:1.6}
+.gold{color:#ffe29a}
+footer{margin-top:35px;color:#e7cda1}
+.star{position:fixed;top:-20px;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+</style>
+</head>
+<body>
+<main>
+<h1>✨ SURPRISE DE LG ✨</h1>
+<p class="gold">Une surprise spéciale pour commencer l'année 2027 !</p>
+
+<section class="card" id="welcome">
+<h2>Et si ton prénom avait un message pour toi ?</h2>
+<p>Entre ton prénom et découvre sa signification, puis reçois ton message spécial pour 2027.</p>
+<input id="prenom" placeholder="Écris ton prénom ici" maxlength="40">
+<br>
+<button onclick="decouvrir()">Découvrir ma surprise ✨</button>
+</section>
+
+<section class="card" id="result">
+<h2>Ton prénom est magnifique !</h2>
+<div class="name" id="nom"></div>
+<p id="origine"></p>
+<p id="sens"></p>
+<button onclick="afficherVoeux()">Découvrir mon message 2027 🎆</button>
+</section>
+
+<section class="card" id="final">
+<h1>🎉 BONNE ANNÉE 2027 ! 🎉</h1>
+<p id="message"></p>
+<p class="gold">
+Que cette nouvelle année t'apporte la paix, la santé,
+la joie, la réussite, l'amour et de belles surprises.
+</p>
+<h2>✨ Que tes rêves prennent leur envol ! ✨</h2>
+<p>Avec tous mes meilleurs vœux...</p>
+<h1>SURPRISE DE LG ❤️</h1>
+</section>
+
+<footer>Une pensée spéciale pour toi • 2027</footer>
+</main>
+
+<script>
+const prenoms = {
+"grace": {
+origine:"Origine latine",
+sens:"Signifie « faveur », « bienveillance » ou « grâce ». Un prénom associé à la douceur et à la générosité."
+},
+"emmanuel":{
+origine:"Origine hébraïque",
+sens:"Signifie « Dieu est avec nous ». Un prénom porteur d'espérance et de présence."
+},
+"daniel":{
+origine:"Origine hébraïque",
+sens:"Signifie « Dieu est mon juge ». Un prénom traditionnellement associé à la sagesse et à la fidélité."
+},
+"sarah":{
+origine:"Origine hébraïque",
+sens:"Signifie « princesse » ou « dame noble ». Un prénom associé à la dignité."
+},
+"marie":{
+origine:"Origine hébraïque, forme grecque et latine de Miriam",
+sens:"Son étymologie ancienne est discutée. C'est un prénom riche d'histoire et de traditions."
+},
+"jean":{
+origine:"Origine hébraïque, transmis par le grec et le latin",
+sens:"Signifie « Dieu fait grâce ». Un prénom associé à la bonté."
+},
+"paul":{
+origine:"Origine latine",
+sens:"Vient de Paulus, qui signifie « petit » ou « humble »."
+},
+"esther":{
+origine:"Origine perse probable",
+sens:"Souvent rapproché du mot perse désignant une étoile. Un prénom lumineux."
+},
+"michel":{
+origine:"Origine hébraïque",
+sens:"Signifie « Qui est comme Dieu ? ». Une question exprimant la grandeur divine."
+},
+"joseph":{
+origine:"Origine hébraïque",
+sens:"Signifie « qu'il ajoute » ou « puisse-t-il ajouter ». Un prénom associé à l'abondance."
+},
+"victor":{
+origine:"Origine latine",
+sens:"Signifie « vainqueur ». Un prénom qui évoque la victoire et le courage."
+},
+"felix":{
+origine:"Origine latine",
+sens:"Signifie « heureux », « chanceux » ou « fécond »."
+},
+"lucie":{
+origine:"Origine latine",
+sens:"Dérive de lux, qui signifie « lumière »."
+},
+"sophie":{
+origine:"Origine grecque",
+sens:"Vient de sophia, qui signifie « sagesse »."
+},
+"andre":{
+origine:"Origine grecque",
+sens:"Vient de andreios, associé au courage et à la virilité."
+},
+"alexandre":{
+origine:"Origine grecque",
+sens:"Signifie « protecteur des hommes » ou « celui qui défend les hommes »."
+},
+"nicolas":{
+origine:"Origine grecque",
+sens:"Signifie « victoire du peuple »."
+},
+"theodore":{
+origine:"Origine grecque",
+sens:"Signifie « don de Dieu »."
+},
+"claire":{
+origine:"Origine latine",
+sens:"Signifie « claire », « brillante » ou « lumineuse »."
+},
+"pierre":{
+origine:"Origine grecque, transmis par le latin",
+sens:"Vient de petros, qui signifie « pierre » ou « rocher »."
+},
+"gabriel":{
+origine:"Origine hébraïque",
+sens:"Signifie « Dieu est ma force »."
+},
+"raphael":{
+origine:"Origine hébraïque",
+sens:"Signifie « Dieu guérit »."
+},
+"isaac":{
+origine:"Origine hébraïque",
+sens:"Signifie « il rira » ou « rire »."
+},
+"adam":{
+origine:"Origine hébraïque",
+sens:"Associé à l'être humain et à la terre."
+},
+"eve":{
+origine:"Origine hébraïque",
+sens:"Traditionnellement interprété comme « vivante » ou « source de vie »."
+},
+"noe":{
+origine:"Origine hébraïque",
+sens:"Signifie généralement « repos » ou « consolation »."
+},
+"marc":{
+origine:"Origine latine",
+sens:"Ancien prénom romain traditionnellement associé à Mars."
+},
+"antoine":{
+origine:"Origine latine",
+sens:"Issu du nom romain Antonius ; son sens originel reste incertain."
+},
+"julie":{
+origine:"Origine latine",
+sens:"Issu du nom romain Julius ; son étymologie ancienne est discutée."
+},
+"elise":{
+origine:"Origine hébraïque, par Élisabeth",
+sens:"Associé à l'idée de fidélité à Dieu et à la promesse divine."
+},
+"ines":{
+origine:"Origine grecque, via le latin et les langues ibériques",
+sens:"Souvent rapproché d'Agnes, associé à la pureté."
+},
+"amina":{
+origine:"Origine arabe",
+sens:"Signifie « digne de confiance », « loyale » ou « en sécurité »."
+},
+"karim":{
+origine:"Origine arabe",
+sens:"Signifie « généreux » ou « noble »."
+},
+"malik":{
+origine:"Origine arabe",
+sens:"Signifie « roi » ou « souverain »."
+},
+"amina": {
+origine:"Origine arabe",
+sens:"Signifie « digne de confiance » et « fidèle »."
+},
+"amara":{
+origine:"Plusieurs origines possibles selon les langues",
+sens:"Un prénom associé dans différentes traditions à la grâce ou à l'éternité ; le sens dépend de son origine."
+},
+"zuri":{
+origine:"Origine swahilie",
+sens:"Signifie « beau » ou « belle »."
+},
+"imani":{
+origine:"Origine swahilie",
+sens:"Signifie « foi »."
+},
+"baraka":{
+origine:"Origine swahilie et arabe",
+sens:"Signifie « bénédiction »."
+},
+"neema":{
+origine:"Origine swahilie",
+sens:"Signifie « grâce » ou « faveur »."
+},
+"amina":{
+origine:"Origine arabe",
+sens:"Signifie « digne de confiance »."
+}
+};
+
+function normaliser(s){
+ return s.toLowerCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"").trim();
+}
+
+function decouvrir(){
+ const saisie=document.getElementById("prenom").value.trim();
+ if(!saisie){alert("Entre ton prénom pour découvrir ta surprise !");return;}
+ const cle=normaliser(saisie);
+ const connu=prenoms[cle];
+
+ document.getElementById("nom").textContent=saisie;
+ document.getElementById("origine").textContent=
+ connu ? "🌍 "+connu.origine : "🌟 Une interprétation symbolique créée pour toi";
+ document.getElementById("sens").textContent=
+ connu ? connu.sens :
+ "Ton prénom devient le symbole d'une personne qui porte en elle une lumière particulière, qui avance avec courage et qui peut semer la joie autour d'elle. Cette interprétation est poétique et inventée, pas une étymologie historique.";
+
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("result").style.display="block";
+}
+
+function afficherVoeux(){
+ document.getElementById("result").style.display="none";
+ document.getElementById("final").style.display="block";
+ const nom=document.getElementById("nom").textContent;
+ document.getElementById("message").textContent=
+ nom+", que 2027 soit une année de nouvelles possibilités, de belles rencontres, de courage et de réussites. Que chaque jour t'apporte une raison d'espérer et de sourire !";
+}
+
+for(let i=0;i<35;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.textContent=["✨","⭐","🎊","✦"][Math.floor(Math.random()*4)];
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=(4+Math.random()*7)+"s";
+ s.style.fontSize=(12+Math.random()*20)+"px";
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
